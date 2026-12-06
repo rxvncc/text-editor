@@ -39,12 +39,12 @@ const description = "A simple text editor built with Astro.";
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
   </head>
   <body>
-    <textarea autofocus></textarea>
+    <textarea id="text" name="text" autofocus></textarea>
   </body>
 </html>
 
 <script>
-  const textarea = document.querySelector("textarea");
+  const textarea = document.querySelector<HTMLTextAreaElement>("#text");
   if (textarea) {
     try {
       textarea.value = localStorage.getItem("text") || "";
