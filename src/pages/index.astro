@@ -42,3 +42,17 @@ const description = "A simple text editor built with Astro.";
     <textarea autofocus></textarea>
   </body>
 </html>
+
+<script>
+  const textarea = document.querySelector("textarea");
+  if (textarea) {
+    try {
+      textarea.value = localStorage.getItem("text") || "";
+      textarea.addEventListener("input", () => {
+        try {
+          localStorage.setItem("text", textarea.value);
+        } catch {}
+      });
+    } catch {}
+  }
+</script>
