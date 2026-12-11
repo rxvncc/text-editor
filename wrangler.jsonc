@@ -1,7 +1,6 @@
 {
   "$schema": "./node_modules/wrangler/config-schema.json",
-  "compatibility_date": "2026-11-23",
-  "compatibility_flags": ["global_fetch_strictly_public"],
+  "compatibility_date": "2026-12-08",
   "name": "text-editor",
   "assets": {
     "directory": "./public",
