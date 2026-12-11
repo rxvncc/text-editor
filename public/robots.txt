@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://txt.rxvn.cc/sitemap-index.xml

@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>txt.rxvn.cc</title>
+    <meta name="description" content="A simple text editor." />
+    <link rel="canonical" href="https://txt.rxvn.cc/" />
+    <meta name="color-scheme" content="light dark" />
+    <link rel="icon" href="/favicon.ico" sizes="32x32" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <style>
+      * {
+        box-sizing: border-box;
+        margin: 0;
+      }
+      body {
+        background-color: Canvas;
+        color: CanvasText;
+        font-family: monospace;
+        font-size: 1rem;
+      }
+      textarea {
+        display: block;
+        width: 100%;
+        min-height: 100dvh;
+        padding: 1rem;
+        border: 0;
+        outline: none;
+        font: inherit;
+        resize: none;
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <textarea
+        id="text"
+        name="text"
+        aria-label="text-editor"
+        autofocus
+      ></textarea>
+    </main>
+    <script>
+      const textarea = document.querySelector("#text");
+      if (textarea) {
+        try {
+          textarea.value = localStorage.getItem("text") || "";
+          textarea.addEventListener("input", () => {
+            try {
+              localStorage.setItem("text", textarea.value);
+            } catch {}
+          });
+        } catch {}
+      }
+    </script>
+  </body>
+</html>
